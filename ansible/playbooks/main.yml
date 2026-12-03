@@ -1,0 +1,12 @@
+---
+- name: Configure Nginx VM
+  hosts: nginx
+  become: true
+  roles:
+    - nginx
+
+- name: Configure MongoDB VM
+  hosts: mongodb
+  become: true
+  roles:
+    - mongodb

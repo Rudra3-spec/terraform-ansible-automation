@@ -1,0 +1,43 @@
+---
+- name: Install required packages
+  apt:
+    name:
+      - gnupg
+      - curl
+    state: present
+    update_cache: yes
+
+- name: Download MongoDB GPG key
+  get_url:
+    url: https://pgp.mongodb.com/server-8.0.asc
+    dest: /tmp/server-8.0.asc
+
+- name: Add MongoDB repository key
+  command: >
+    gpg --dearmor --batch --yes
+    -o /usr/share/keyrings/mongodb-server-8.0.gpg
+    /tmp/server-8.0.asc
+  args:
+    creates: /usr/share/keyrings/mongodb-server-8.0.gpg
+
+- name: Add MongoDB repository
+  apt_repository:
+    repo: "deb [signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg] https://repo.mongodb.org/apt/debian bookworm/mongodb-org/8.0 main"
+    filename: mongodb-org-8.0
+    state: present
+    update_cache: yes
+
+- name: Install MongoDB
+  apt:
+    name: mongodb-org
+    state: present
+
+- name: Start and enable MongoDB
+  service:
+    name: mongod
+    state: started
+    enabled: yes
+- name: Restart MongoDB
+  ansible.builtin.service:
+    name: mongod
+    state: restarted
