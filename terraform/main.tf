@@ -4,4 +4,5 @@ module "compute" {
   project_id = var.project_id
   subnetwork = var.subnetwork
   vms        = var.vms
+  ansible_ssh_public_key = var.ansible_ssh_public_key
 }

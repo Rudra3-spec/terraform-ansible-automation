@@ -18,3 +18,6 @@ variable "vms" {
     service_account_email = optional(string)
   }))
 }
+variable "ansible_ssh_public_key" {
+  type = string
+}
