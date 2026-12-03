@@ -81,7 +81,6 @@ terraform-ansible-automation/
 │   ├── outputs.tf
 │   └── terraform.tfvars
 │
-├── scripts/
 ├── atlantis.yaml
 └── README.md
 ```
