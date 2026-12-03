@@ -1,0 +1,23 @@
+plugin: google.cloud.gcp_compute
+
+projects:
+  - social-monitor-487714
+
+zones:
+  - asia-south1-a
+
+auth_kind: machineaccount
+
+filters:
+  - status = RUNNING
+
+hostnames:
+  - name
+
+compose:
+  ansible_host: networkInterfaces[0].networkIP
+  ansible_user: "'ansible'"
+
+groups:
+  nginx: "'nginx-web-01' in name"
+  mongodb: "'mongodb-db-01' in name"
