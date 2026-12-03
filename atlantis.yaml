@@ -16,3 +16,5 @@ workflows:
     apply:
       steps:
         - apply
+        - run: cd ../ansible && /opt/ansible-venv/bin/ansible-playbook -i inventory/gcp.yml playbooks/main.yml
+
