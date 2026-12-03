@@ -152,3 +152,6 @@ The MongoDB role:
 SSH key-based authentication is used between the Atlantis VM and the application VMs.
 
 - The private
+
+## Atlantis PR Workflow
+Terraform plan and apply are managed through Atlantis pull requests.
