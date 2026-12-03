@@ -1,0 +1,18 @@
+version: 3
+
+projects:
+  - name: terraform-ansible-automation
+    dir: terraform
+    workspace: default
+    workflow: terraform-ansible
+
+workflows:
+  terraform-ansible:
+    plan:
+      steps:
+        - init
+        - plan
+
+    apply:
+      steps:
+        - apply
