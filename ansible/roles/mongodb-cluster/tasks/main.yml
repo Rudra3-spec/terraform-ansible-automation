@@ -1,0 +1,27 @@
+---
+- name: Install MongoDB
+  ansible.builtin.apt:
+    name: mongodb-org
+    state: present
+    update_cache: yes
+  tags:
+    - install
+
+- name: Deploy MongoDB configuration
+  ansible.builtin.template:
+    src: mongod.conf.j2
+    dest: /etc/mongod.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart MongoDB
+  tags:
+    - configure
+
+- name: Ensure MongoDB is enabled and started
+  ansible.builtin.service:
+    name: mongod
+    state: started
+    enabled: yes
+  tags:
+    - service

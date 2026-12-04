@@ -1,0 +1,12 @@
+---
+mongodb_port: 27017
+mongodb_bind_ip: "0.0.0.0"
+mongodb_replset_name: "rs0"
+
+mongodb_replication_enabled: true
+
+mongodb_cluster_members: >-
+  {{ groups['mongodb_cluster']
+     | map('extract', hostvars)
+     | map(attribute='ansible_host')
+     | list }}

@@ -4,9 +4,10 @@
   become: true
   roles:
     - nginx
+- name: Configure MongoDB cluster nodes
+  hosts: mongodb_cluster
+  become: yes
+  serial: 1
 
-- name: Configure MongoDB VM
-  hosts: mongodb
-  become: true
   roles:
-    - mongodb
+    - mongodb-cluster
