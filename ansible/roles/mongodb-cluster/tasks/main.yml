@@ -1,12 +1,37 @@
+
 ---
+# Install prerequisites
+- name: Install required packages
+  ansible.builtin.apt:
+    name:
+      - gnupg
+      - curl
+    state: present
+    update_cache: yes
+
+# Import MongoDB GPG key
+- name: Import MongoDB GPG key
+  ansible.builtin.shell:
+    cmd: |
+      curl -fsSL https://pgp.mongodb.com/server-8.0.asc |
+      gpg --dearmor -o /usr/share/keyrings/mongodb-server-8.0.gpg
+    creates: /usr/share/keyrings/mongodb-server-8.0.gpg
+
+# Add MongoDB repository
+- name: Add MongoDB repository
+  ansible.builtin.apt_repository:
+    repo: "deb [ signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/debian bookworm/mongodb-org/8.0 main"
+    filename: mongodb-org-8.0
+    state: present
+    update_cache: yes
+
+# Install MongoDB
 - name: Install MongoDB
   ansible.builtin.apt:
     name: mongodb-org
     state: present
-    update_cache: yes
-  tags:
-    - install
 
+# Deploy MongoDB configuration
 - name: Deploy MongoDB configuration
   ansible.builtin.template:
     src: mongod.conf.j2
@@ -15,13 +40,11 @@
     group: root
     mode: '0644'
   notify: Restart MongoDB
-  tags:
-    - configure
 
+# Start and enable MongoDB
 - name: Ensure MongoDB is enabled and started
   ansible.builtin.service:
     name: mongod
     state: started
     enabled: yes
-  tags:
-    - service
+
