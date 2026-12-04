@@ -1,0 +1,6 @@
+---
+mongodb_package: mongodb-org
+mongodb_service: mongod
+mongodb_config_file: /etc/mongod.conf
+mongodb_data_directory: /var/lib/mongodb
+mongodb_log_directory: /var/log/mongodb

@@ -21,3 +21,5 @@ compose:
 groups:
   nginx: "'nginx-web-01' in name"
   mongodb: "'mongodb-db-01' in name"
+  mongodb_cluster: "'mongodb-db-' in name"
+  mongodb_primary: "name == 'mongodb-db-01'" 
