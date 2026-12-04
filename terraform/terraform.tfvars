@@ -13,5 +13,10 @@ vms = [
     name         = "mongodb-db-01"
     machine_type = "e2-medium"
     zone         = "asia-south1-a"
+  },
+  {
+    name         = "rudraksh-vm"
+    machine_type = "e2-medium"
+    zone         = "asia-south1-a"
   }
 ]
