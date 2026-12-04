@@ -1,4 +1,4 @@
-# Terraform and Ansible Automation with Atlantis
+## Terraform and Ansible Automation with Atlantis
 
 ## Overview
 
