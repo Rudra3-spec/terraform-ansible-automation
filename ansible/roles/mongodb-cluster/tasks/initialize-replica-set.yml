@@ -1,0 +1,38 @@
+
+---
+- name: Check replica set initialization
+  ansible.builtin.command:
+    cmd: >-
+      mongosh --quiet --eval
+      'try { print(rs.status().ok) } catch(e) { print(0) }'
+  register: replica_status
+  changed_when: false
+  failed_when: false
+
+- name: Initialize MongoDB replica set dynamically
+  ansible.builtin.command:
+    cmd: >-
+      mongosh --quiet --eval
+      'rs.initiate({
+        _id: "{{ mongodb_replset_name }}",
+        members: [
+          {% for host in groups["mongodb_cluster"] | sort %}
+          {
+            _id: {{ loop.index0 }},
+            host: "{{ hostvars[host].ansible_host }}:{{ mongodb_port }}",
+            priority: {{ 2 if host == "mongodb-db-01" else 1 }}
+          }{{ "," if not loop.last else "" }}
+          {% endfor %}
+        ]
+      })'
+  when: replica_status.stdout | trim != "1"
+
+- name: Wait for mongodb-db-01 to become PRIMARY
+  ansible.builtin.command:
+    cmd: mongosh --quiet --eval 'print(db.hello().isWritablePrimary)'
+  register: primary_status
+  until: primary_status.stdout | trim == "true"
+  retries: 30
+  delay: 10
+  changed_when: false
+

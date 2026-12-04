@@ -20,3 +20,14 @@
   serial: 1
   roles:
     - mongodb-cluster
+
+- name: Initialize MongoDB replica set
+  hosts: mongodb_primary
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Run replica set initialization tasks
+      ansible.builtin.import_role:
+        name: mongodb-cluster
+        tasks_from: initialize-replica-set.yml
+
